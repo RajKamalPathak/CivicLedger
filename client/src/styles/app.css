@@ -81,9 +81,13 @@ p {
 }
 
 .mono,
-code,
-pre,
 .tabular {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+code,
+pre {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -133,11 +137,11 @@ pre,
   gap: 16px;
   padding: 10px 20px;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid var(--line);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
 .kalki-brand {
@@ -446,9 +450,10 @@ pre,
 }
 
 .count-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
+  font-weight: 500;
   background: var(--gray);
   border: 1px solid var(--line-strong);
   padding: 2px 8px;
@@ -792,12 +797,12 @@ select {
 }
 
 .ticket-code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
 }
 
 .ticket-card h4 {
@@ -1000,8 +1005,10 @@ tbody tr:hover {
   position: absolute;
   top: 12px;
   padding: 4px 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.68rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: rgba(20, 24, 30, 0.88);
@@ -1870,4 +1877,36 @@ tbody tr:hover {
   .kalki-product-symbol {
     display: none;
   }
+}
+
+/* =========================================================
+   KALKI SCROLL-SCRUBBED MANIFESTO SECTION
+   ========================================================= */
+.manifesto-section {
+  background: #ffffff;
+  margin: 0 calc(-1 * var(--gutter)) 28px;
+  padding: 76px var(--gutter) 84px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.manifesto-box {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 1180px;
+}
+
+.manifesto {
+  font-size: clamp(28px, 3.8vw, 52px);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 18px 0 0;
+  font-weight: 400;
+}
+
+.manifesto-word {
+  display: inline-block;
+  transition: opacity 0.15s linear;
+  will-change: opacity;
 }

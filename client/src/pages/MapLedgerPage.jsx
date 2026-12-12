@@ -12,6 +12,7 @@ import { formatCategory, formatCoords, formatRelativeTime } from '../utils/forma
 import { StatusBadge, SeverityBadge } from '../components/StatusBadge';
 import LeafletMap from '../components/LeafletMap';
 import KalkiStoryCarousel from '../components/KalkiStoryCarousel';
+import KalkiManifesto from '../components/KalkiManifesto';
 import KalkiPlatformShowcase from '../components/KalkiPlatformShowcase';
 
 export default function MapLedgerPage() {
@@ -94,7 +95,10 @@ export default function MapLedgerPage() {
       {/* Kalki Auto-Switching 5-Slide Story Carousel */}
       <KalkiStoryCarousel summary={summary} />
 
-      <div id="live-ledger" className="section-heading" style={{ marginTop: 22 }}>
+      {/* Kalki Scroll-Scrub Word-by-Word Manifesto */}
+      <KalkiManifesto />
+
+      <div id="live-ledger" className="section-heading" style={{ marginTop: 32 }}>
         <div>
           <p className="eyebrow">LIVE GEOSPATIAL LEDGER</p>
           <h2>Active &amp; Verified Tickets <span className="count-pill">{pagination.total}</span></h2>
