@@ -1,0 +1,86 @@
+/**
+ * CivicLedger Design System Tokens
+ * Extracted from Kalki Public Web Architecture (Kalki/public/styles.css)
+ *
+ * Visual Language:
+ * - Light architectural paper & cool-gray canvas (#ffffff / #f4f6f8) with #181c20 ink
+ *   and crisp #e1e4e8 hairline borders.
+ * - Rounded frosted floating header bar + pill navigation tabs (#ffffff -> #dcdcdc active).
+ * - High-contrast dark #14171d showcase & map containers with frosted callout cards
+ *   (rgba(20, 24, 30, 0.88)) and #90caf9 sky-blue eyebrows.
+ * - Tabular monospace typography for ticket codes, coordinates, distances, and MTTR metrics.
+ */
+
+:root {
+  font-synthesis: none;
+  font-size: 16px;
+
+  /* Light Paper & Cool-Gray Canvas (Kalki/public/styles.css) */
+  --paper: #ffffff;
+  --gray: #f4f6f8;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --card-subtle: #f9fafb;
+  --ink: #181c20;
+  --text-primary: #181c20;
+  --text-secondary: #3b4249;
+  --muted: #646c73;
+  --text-dim: #7c858d;
+  --line: #e1e4e8;
+  --line-strong: #cfd6dd;
+  --line-active: #181c20;
+
+  /* Dark Architectural Showcase & Map Surfaces (Kalki Story Cards) */
+  --dark-card: #14171d;
+  --dark-card-deep: #0f1217;
+  --dark-callout: rgba(20, 24, 30, 0.88);
+  --dark-line: rgba(255, 255, 255, 0.14);
+  --dark-ink: #ffffff;
+  --dark-muted: #9aa7b8;
+  --sky: #90caf9;
+  --sky-accent: #64b5f6;
+
+  /* Brand & Interactive */
+  --primary: #2878c9;
+  --accent-live: #00e676;
+  --pill-active-bg: #dcdcdc;
+  --pill-active-border: #b0b8c0;
+
+  /* Typography (Exact Kalki/public/styles.css font stacks) */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Status-Only Semantic Palette (High-contrast on Light Paper & Dark Cards) */
+  --status-open: #b91c1c;
+  --status-open-bg: #fef2f2;
+  --status-open-border: #fecaca;
+  --status-open-pin: #ef4444;
+
+  --status-ack: #1d4ed8;
+  --status-ack-bg: #eff6ff;
+  --status-ack-border: #bfdbfe;
+  --status-ack-pin: #3b82f6;
+
+  --status-prog: #b45309;
+  --status-prog-bg: #fffbeb;
+  --status-prog-border: #fde68a;
+  --status-prog-pin: #f59e0b;
+
+  --status-resolved: #047857;
+  --status-resolved-bg: #ecfdf5;
+  --status-resolved-border: #a7f3d0;
+  --status-resolved-pin: #10b981;
+
+  --status-rejected: #4b5563;
+  --status-rejected-bg: #f3f4f6;
+  --status-rejected-border: #d1d5db;
+  --status-rejected-pin: #6b7280;
+
+  /* Radii & Spacing */
+  --gutter: clamp(16px, 2.8vw, 48px);
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 24px;
+}

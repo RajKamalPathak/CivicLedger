@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files (keep .env.example templates tracked!)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build outputs & tooling
+dist/
+**/dist/
+build/
+.vercel/
+.DS_Store
+*.log
+npm-debug.log*
