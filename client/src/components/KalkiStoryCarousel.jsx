@@ -213,6 +213,16 @@ export default function KalkiStoryCarousel({ summary }) {
           >
             {paused ? '▶ RESUME' : 'Ⅱ PAUSE'}
           </button>
+          {isReporter && (
+            <Link to="/report" className="small-outline">
+              + REPORT ISSUE
+            </Link>
+          )}
+          {isAdmin && (
+            <Link to="/admin" className="small-outline">
+              ADMIN TRIAGE
+            </Link>
+          )}
           <Link to="/analytics" className="small-outline">
             TELEMETRY
           </Link>

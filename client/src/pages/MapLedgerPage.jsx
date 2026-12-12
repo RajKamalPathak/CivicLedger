@@ -11,6 +11,7 @@ import { CATEGORIES, SEVERITIES, STATUSES, ZONES } from '../utils/constants';
 import { formatCategory, formatCoords, formatRelativeTime } from '../utils/formatters';
 import { StatusBadge, SeverityBadge } from '../components/StatusBadge';
 import LeafletMap from '../components/LeafletMap';
+import KalkiCinematicHero from '../components/KalkiCinematicHero';
 import KalkiStoryCarousel from '../components/KalkiStoryCarousel';
 import KalkiManifesto from '../components/KalkiManifesto';
 import KalkiPlatformShowcase from '../components/KalkiPlatformShowcase';
@@ -92,8 +93,13 @@ export default function MapLedgerPage() {
 
   return (
     <div>
+      {/* Full-Screen WebGL Cinematic Hero (Kalki/public/kalki-cinematic.html) */}
+      <KalkiCinematicHero />
+
       {/* Kalki Auto-Switching 5-Slide Story Carousel */}
-      <KalkiStoryCarousel summary={summary} />
+      <div id="featured-showcase">
+        <KalkiStoryCarousel summary={summary} />
+      </div>
 
       {/* Kalki Scroll-Scrub Word-by-Word Manifesto */}
       <KalkiManifesto />

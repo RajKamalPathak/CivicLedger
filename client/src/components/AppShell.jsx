@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Search, Menu, X, LogOut, LogIn, ShieldCheck, PlusCircle, BookmarkCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { subscribeColdStart } from '../api/axios';
@@ -10,9 +10,25 @@ export default function AppShell() {
   const [coldStart, setColdStart] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAnnouncement, setShowAnnouncement] = useState(true);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHomeHero = location.pathname === '/';
 
   useEffect(() => subscribeColdStart(setColdStart), []);
+
+  useEffect(() => {
+    if (!isHomeHero) {
+      setScrolledPastHero(true);
+      return undefined;
+    }
+    function onScroll() {
+      setScrolledPastHero(window.scrollY > Math.max(260, window.innerHeight * 0.55));
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHomeHero]);
 
   function handleLogout() {
     setMenuOpen(false);
@@ -47,8 +63,8 @@ export default function AppShell() {
       )}
 
       {/* Kalki Rounded Floating Glass Header */}
-      <div className="kalki-header-wrap">
-        <header className="kalki-header">
+      <div className={`kalki-header-wrap ${isHomeHero && !scrolledPastHero ? 'on-hero-wrap' : ''}`}>
+        <header className={`kalki-header ${isHomeHero && !scrolledPastHero ? 'on-hero' : ''}`}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <NavLink to="/" className="kalki-brand" onClick={() => setMenuOpen(false)}>
               <img src="/civic-eye.svg" alt="" width="40" height="24" />
@@ -154,52 +170,54 @@ export default function AppShell() {
         )}
       </div>
 
-      {/* Role-Encapsulated Pill Navigation Bar */}
-      <div className="feature-toolbar">
-        <nav className="feature-tabs" aria-label="Ledger modules">
-          <NavLink to="/" end className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
-            Live Map
-          </NavLink>
-
-          {isReporter && (
-            <>
-              <NavLink to="/report" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
-                Report Issue
-              </NavLink>
-              <NavLink to="/my-reports" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
-                My Reports
-              </NavLink>
-            </>
-          )}
-
-          {isAdmin && (
-            <NavLink to="/admin" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
-              Admin Triage
+      {/* Role-Encapsulated Pill Navigation Bar (shown on inner pages or below hero) */}
+      {!isHomeHero && (
+        <div className="feature-toolbar">
+          <nav className="feature-tabs" aria-label="Ledger modules">
+            <NavLink to="/" end className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
+              Live Map
             </NavLink>
-          )}
 
-          <NavLink to="/analytics" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
-            Telemetry
-          </NavLink>
-        </nav>
+            {isReporter && (
+              <>
+                <NavLink to="/report" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
+                  Report Issue
+                </NavLink>
+                <NavLink to="/my-reports" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
+                  My Reports
+                </NavLink>
+              </>
+            )}
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {isAuthenticated ? (
-            <>
-              <span className="fine mono">
-                {user.name} ({user.role})
-              </span>
-              <button type="button" className="small-outline" onClick={handleLogout}>
-                SIGN OUT
-              </button>
-            </>
-          ) : (
-            <NavLink to="/login" className="small-outline">
-              SIGN IN / DEMO ↗
+            {isAdmin && (
+              <NavLink to="/admin" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
+                Admin Triage
+              </NavLink>
+            )}
+
+            <NavLink to="/analytics" className={({ isActive }) => `pill-tab ${isActive ? 'active' : ''}`}>
+              Telemetry
             </NavLink>
-          )}
+          </nav>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            {isAuthenticated ? (
+              <>
+                <span className="fine mono">
+                  {user.name} ({user.role})
+                </span>
+                <button type="button" className="small-outline" onClick={handleLogout}>
+                  SIGN OUT
+                </button>
+              </>
+            ) : (
+              <NavLink to="/login" className="small-outline">
+                SIGN IN / DEMO ↗
+              </NavLink>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {coldStart && (
         <div className="cold-start-banner" role="status">
@@ -210,7 +228,7 @@ export default function AppShell() {
         </div>
       )}
 
-      <main className="content-area">
+      <main className={isHomeHero ? 'content-area content-home' : 'content-area'}>
         <Outlet />
       </main>
     </div>

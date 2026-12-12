@@ -1910,3 +1910,229 @@ tbody tr:hover {
   transition: opacity 0.15s linear;
   will-change: opacity;
 }
+
+/* =========================================================
+   KALKI CINEMATIC HERO & OVERLAY HEADER
+   ========================================================= */
+.content-home {
+  padding-top: 0;
+}
+
+.kalki-header-wrap.on-hero-wrap {
+  position: fixed;
+  top: 42px;
+  left: 0;
+  right: 0;
+  background: transparent;
+}
+
+.kalki-header.on-hero {
+  background: rgba(20, 24, 29, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.kalki-header.on-hero .kalki-brand {
+  color: #ffffff;
+}
+
+.kalki-header.on-hero .kalki-brand img {
+  filter: invert(1) brightness(1.8);
+}
+
+.kalki-header.on-hero .kalki-brand-status {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+}
+
+.kalki-header.on-hero .start-button {
+  background: #ffffff;
+  color: #181c20;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.kalki-header.on-hero .start-button:hover {
+  background: #181c20;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.kalki-header.on-hero .nav-buttons {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: transparent;
+}
+
+.kalki-header.on-hero .square-button {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.kalki-header.on-hero .square-button + .square-button {
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.kalki-header.on-hero .square-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cinematic-hero {
+  position: relative;
+  height: calc(100svh - 42px);
+  min-height: 540px;
+  max-height: 820px;
+  margin: 0 calc(-1 * var(--gutter)) 24px;
+  overflow: hidden;
+  background: #050b1a;
+  color: #ffffff;
+}
+
+.hero-media {
+  position: absolute;
+  inset: -2%;
+  background: #050b1a;
+  overflow: hidden;
+}
+
+.hero-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 17, 21, 0.35) 0%,
+    rgba(14, 17, 21, 0.16) 45%,
+    rgba(14, 17, 21, 0.85) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 72px 24px 60px;
+}
+
+.hero-headline {
+  font-size: clamp(38px, 4.8vw, 72px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  max-width: 1050px;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0;
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  line-height: 1.2;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.14em;
+}
+
+.hero-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.hero-line-inner.line-in {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-line-inner.line-out {
+  transform: translateY(-115%);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hero-line-inner.line-reset {
+  transform: translateY(115%);
+  opacity: 0;
+  transition: none !important;
+}
+
+.hero-tagline {
+  font-size: clamp(15px, 1.6vw, 20px);
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 700px;
+  margin: 22px auto 0;
+  line-height: 1.48;
+  font-weight: 300;
+}
+
+.hero-bottom {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-bottom > span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.82;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  border: 0;
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 10px;
+  transition: transform 0.2s;
+}
+
+.scroll-cue:hover {
+  transform: translateX(-50%) translateY(3px);
+}
+
+.motion-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: transparent;
+  color: #ffffff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.motion-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
