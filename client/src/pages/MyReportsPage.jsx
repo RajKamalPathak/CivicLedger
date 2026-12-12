@@ -32,7 +32,13 @@ export default function MyReportsPage() {
           <p className="eyebrow">REPORTER ACTIVITY &amp; REPUTATION</p>
           <h2>{user.name}</h2>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Link to="/report" className="btn btn-primary btn-sm">
+            + Report New Issue
+          </Link>
+          <Link to="/" className="btn btn-sm">
+            Live Map
+          </Link>
           <button
             type="button"
             className={`btn btn-sm ${tab === 'mine' ? 'btn-primary' : ''}`}

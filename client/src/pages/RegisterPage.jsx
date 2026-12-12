@@ -22,7 +22,7 @@ export default function RegisterPage() {
     try {
       const user = await register({ name, email, password });
       showToast(`Welcome to CivicLedger, ${user.name}!`);
-      navigate('/');
+      navigate('/my-reports');
     } catch (err) {
       setError(getApiErrorMessage(err, 'Registration failed.'));
     } finally {

@@ -13,7 +13,7 @@ export default function AppShell() {
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const isHomeHero = location.pathname === '/';
+  const isHomeHero = location.pathname === '/' && !isAuthenticated;
 
   useEffect(() => subscribeColdStart(setColdStart), []);
 
@@ -45,7 +45,7 @@ export default function AppShell() {
   }
 
   return (
-    <div className="kalki-shell">
+    <div id="top" className="kalki-shell">
       {showAnnouncement && (
         <div className="announcement">
           <NavLink to="/analytics" className="announcement-link">
@@ -70,10 +70,6 @@ export default function AppShell() {
               <img src="/civic-eye.svg" alt="" width="40" height="24" />
               <span>CivicLedger</span>
             </NavLink>
-            <span className="kalki-brand-status">
-              <span className={`live-dot-green ${coldStart ? 'waking' : ''}`} />
-              {coldStart ? 'WAKING RENDER API' : '2DSPHERE LIVE'}
-            </span>
           </div>
 
           <div className="kalki-header-actions">

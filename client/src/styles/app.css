@@ -1626,8 +1626,11 @@ tbody tr:hover {
    KALKI CORE ENGINES WIPE LIST & ZONE MARQUEE
    ========================================================= */
 .kalki-platform-section {
-  margin-top: 56px;
-  padding-top: 28px;
+  margin: 48px calc(-1 * var(--gutter)) 0;
+  padding: 56px var(--gutter) 44px;
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
 }
 
 .kalki-products-heading {
@@ -1653,22 +1656,45 @@ tbody tr:hover {
   color: var(--muted);
 }
 
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .kalki-product-row {
   position: relative;
   display: grid;
   grid-template-columns: 28% 15% 1fr 48px;
   align-items: center;
-  min-height: 132px;
+  min-height: 180px;
   width: 100%;
   text-align: left;
-  padding: 20px 0;
+  padding: 24px 0;
   background: none;
   border: 0;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
   isolation: isolate;
   color: var(--ink);
-  transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.kalki-product-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .kalki-product-row::before {
@@ -1724,7 +1750,7 @@ tbody tr:hover {
 }
 
 .kalki-product-name {
-  font-size: clamp(44px, 6vw, 88px);
+  font-size: clamp(54px, 7.6vw, 128px);
   line-height: 1;
   letter-spacing: -0.05em;
   font-weight: 400;
@@ -1747,6 +1773,31 @@ tbody tr:hover {
 
 .kalki-product-row:hover .kalki-product-number {
   color: #b0b8c0;
+  transform: translateX(6px);
+}
+
+.all-capabilities {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 22px 0;
+  font-size: 16px;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.all-capabilities span {
+  font-size: 22px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.all-capabilities:hover span {
+  transform: translate(4px, -2px);
 }
 
 .spec-strip {
@@ -1780,10 +1831,9 @@ tbody tr:hover {
 
 /* Zone Solutions Marquee */
 .kalki-solutions-section {
-  margin: 56px calc(-1 * var(--gutter)) 0;
-  padding: 36px 0 12px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 44px 0 18px;
   background: #ffffff;
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
@@ -1791,12 +1841,14 @@ tbody tr:hover {
 .solution-marquee {
   display: flex;
   overflow: hidden;
-  padding: 8px 0 28px;
+  padding: 12px 0 28px;
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
 .solution-track {
   display: flex;
-  gap: 18px;
+  gap: 20px;
   padding-left: var(--gutter);
   animation: kalki-marquee 38s linear infinite;
   width: max-content;
@@ -1816,22 +1868,50 @@ tbody tr:hover {
 }
 
 .solution-card {
-  width: 300px;
-  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 310px;
+  min-height: 230px;
   background: var(--gray);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 22px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: all 0.25s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.solution-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #181c20;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.solution-card > * {
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.solution-card:hover::before {
+  transform: scaleY(1);
 }
 
 .solution-card:hover {
-  background: #181c20;
-  color: #ffffff;
   border-color: #181c20;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
 }
 
 .solution-card h3 {
@@ -1839,18 +1919,34 @@ tbody tr:hover {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-weight: 600;
-  color: inherit;
+  color: var(--ink);
+}
+
+.solution-card:hover h3 {
+  color: #ffffff;
 }
 
 .solution-card p {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.4;
   color: #4a5056;
-  margin: 18px 0 12px;
+  margin: 22px 0 14px;
 }
 
 .solution-card:hover p {
-  color: #d0d7de;
+  color: #e1e4e8;
+}
+
+.solution-card > span {
+  display: inline-block;
+  width: fit-content;
+  font-size: 20px;
+  color: var(--primary);
+}
+
+.solution-card:hover > span {
+  transform: translate(6px, -6px);
+  color: #90caf9;
 }
 
 @media (max-width: 860px) {
@@ -2135,4 +2231,285 @@ tbody tr:hover {
 
 .motion-toggle:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================================
+   KALKI DUAL CTA TILES, EDITORIAL 5-COL FOOTER & MODALS
+   ========================================================= */
+.cta-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 32px var(--gutter) 48px;
+  background: #ffffff;
+}
+
+.cta-tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 30px;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #eef2f5;
+  font-size: clamp(24px, 2.8vw, 42px);
+  letter-spacing: -0.04em;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid #dbe2e8;
+  gap: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #181c20;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cta-tile.dark {
+  background: #181c20;
+  color: #ffffff;
+  border-color: #181c20;
+}
+
+.cta-tile.dark::before {
+  background: #2878c9;
+}
+
+.cta-tile > * {
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-tile:hover::before {
+  transform: scaleY(1);
+}
+
+.cta-tile:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.cta-tile:hover > span[aria-hidden='true'] {
+  transform: translate(6px, -6px);
+}
+
+.cta-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* 5-Column Editorial Footer */
+.kalki-footer {
+  margin: 0 calc(-1 * var(--gutter)) -48px;
+  padding: 52px var(--gutter) 72px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: 36px;
+  font-size: 15px;
+  background: #fafbfc;
+}
+
+.footer-brand {
+  font-size: 26px;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.footer-identity p {
+  line-height: 1.5;
+  color: #525a61;
+}
+
+.copyright {
+  font-size: 13px;
+  margin: 24px 0 18px;
+  color: #727a82;
+}
+
+.text-link {
+  background: none;
+  border: 0;
+  padding: 0 0 12px;
+  text-align: left;
+  font-size: 13.5px;
+  border-bottom: 1px solid #d1d5da;
+  width: 100%;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.text-link:hover {
+  color: var(--primary);
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: #8c9399;
+  font-weight: 600;
+}
+
+.footer-column h3 {
+  font-size: 11px;
+  color: #727a82;
+  margin-bottom: 18px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.footer-column button,
+.footer-column a {
+  display: block;
+  text-align: left;
+  background: none;
+  border: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  padding: 0;
+  margin: 0 0 10px;
+  color: #42494f;
+  cursor: pointer;
+}
+
+.footer-column button:hover,
+.footer-column a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Engine & Catalog Modals */
+.modal-wide {
+  width: min(860px, 100%);
+  padding: 36px;
+}
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.capability-card {
+  background: var(--gray);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s,
+    background 0.25s;
+}
+
+.capability-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  background: #ffffff;
+}
+
+.capability-card h4 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.capability-card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.cap-icon {
+  color: var(--primary);
+  margin-right: 4px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.catalog-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  background: var(--gray);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.catalog-item:hover {
+  background: #181c20;
+  color: #ffffff;
+  border-color: #181c20;
+}
+
+.catalog-item h3 {
+  color: inherit;
+  margin-bottom: 4px;
+}
+
+.catalog-item p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.catalog-item:hover p {
+  color: #cbd5e1;
+}
+
+@media (max-width: 960px) {
+  .cta-section {
+    grid-template-columns: 1fr;
+  }
+  .kalki-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-identity {
+    grid-column: 1 / -1;
+  }
+  .capability-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .kalki-footer {
+    grid-template-columns: 1fr;
+  }
 }

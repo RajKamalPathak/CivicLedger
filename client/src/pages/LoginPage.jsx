@@ -34,7 +34,7 @@ export default function LoginPage() {
     try {
       const user = await login(email, password);
       showToast(`Signed in as ${user.name} (${user.role})`);
-      navigate(user.role === 'admin' ? '/admin' : '/');
+      navigate(user.role === 'admin' ? '/admin' : '/my-reports');
     } catch (err) {
       setError(getApiErrorMessage(err, 'Invalid credentials.'));
     } finally {

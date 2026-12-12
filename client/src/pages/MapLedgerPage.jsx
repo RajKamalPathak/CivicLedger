@@ -93,18 +93,52 @@ export default function MapLedgerPage() {
 
   return (
     <div>
-      {/* Full-Screen WebGL Cinematic Hero (Kalki/public/kalki-cinematic.html) */}
-      <KalkiCinematicHero />
+      {/* Guest Landing Experience: WebGL Cinematic Hero + Carousel + Scroll-Scrub Manifesto */}
+      {!isAuthenticated ? (
+        <>
+          <KalkiCinematicHero />
+          <div id="featured-showcase">
+            <KalkiStoryCarousel summary={summary} />
+          </div>
+          <KalkiManifesto />
+        </>
+      ) : (
+        <section className="panel" style={{ padding: 0, overflow: 'hidden', marginBottom: 18 }}>
+          <div className="integrity-bar">
+            <div className="integrity-cell">
+              <small>Total Tracked</small>
+              <strong>{summary ? summary.total : pagination.total}</strong>
+              <span>Verified geo-pinned ledger</span>
+            </div>
+            <div className="integrity-cell">
+              <small>Active Backlog</small>
+              <strong style={{ color: 'var(--status-prog)' }}>
+                {summary ? summary.open + summary.acknowledged + summary.in_progress : '—'}
+              </strong>
+              <span>Open · Ack · In Progress</span>
+            </div>
+            <div className="integrity-cell">
+              <small>Resolved w/ Proof</small>
+              <strong style={{ color: 'var(--status-resolved)' }}>{summary ? summary.resolved : '—'}</strong>
+              <span>Before &amp; After verified</span>
+            </div>
+            <div className="integrity-cell">
+              <small>Duplicates Prevented</small>
+              <strong style={{ color: 'var(--status-ack)' }}>
+                {summary ? summary.totalDuplicatesPrevented : '—'}
+              </strong>
+              <span>Merged via 50m radar</span>
+            </div>
+            <div className="integrity-cell">
+              <small>Mean Resolution</small>
+              <strong>{summary ? `${summary.avgResolutionHours}h` : '—'}</strong>
+              <span>Average turnaround</span>
+            </div>
+          </div>
+        </section>
+      )}
 
-      {/* Kalki Auto-Switching 5-Slide Story Carousel */}
-      <div id="featured-showcase">
-        <KalkiStoryCarousel summary={summary} />
-      </div>
-
-      {/* Kalki Scroll-Scrub Word-by-Word Manifesto */}
-      <KalkiManifesto />
-
-      <div id="live-ledger" className="section-heading" style={{ marginTop: 32 }}>
+      <div id="live-ledger" className="section-heading" style={{ marginTop: !isAuthenticated ? 32 : 8 }}>
         <div>
           <p className="eyebrow">LIVE GEOSPATIAL LEDGER</p>
           <h2>Active &amp; Verified Tickets <span className="count-pill">{pagination.total}</span></h2>
@@ -302,8 +336,8 @@ export default function MapLedgerPage() {
         </div>
       </div>
 
-      {/* Kalki Core Engines Wipe Rows & Zone Marquee */}
-      <KalkiPlatformShowcase />
+      {/* Guest Landing Showcase: Core Engines + Zone Marquee + CTA Tiles + Editorial Footer */}
+      {!isAuthenticated && <KalkiPlatformShowcase />}
     </div>
   );
 }
